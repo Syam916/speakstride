@@ -1,0 +1,33 @@
+# Flask and server
+Flask
+Werkzeug
+
+# MySQL driver
+PyMySQL
+cryptography
+
+# Environment and config
+python-dotenv
+
+# Auth (JWT, password hashing)
+PyJWT
+bcrypt
+
+# CORS for frontend
+flask-cors
+
+# API and validation (optional but recommended)
+Flask-RESTX
+
+# Development
+python-dotenv
+openai
+nvidia-riva-client
+
+# Document parsing (DOCX transcripts)
+python-docx
+
+# MFA / TOTP
+pyotp
+qrcode[pil]
+Pillow

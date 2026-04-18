@@ -1,0 +1,26 @@
+Workflow Diagram Prompts - AI Communication Improvement Platform
+
+MVP End-to-End User Workflow
+Create a professional product workflow diagram titled 'MVP End-to-End User Workflow - AI Communication Improvement Platform'. Use a left-to-right layout with swimlanes for Learner, Frontend/Web App, Backend API, Media Processing, Transcript Engine, AI Analysis, Scoring & Tracking, and Dashboard. Start node: 'User logs in / opens dashboard'. Then show: daily prompt selection or free mode -> record/upload video -> frontend validation -> session record creation -> video storage -> audio extraction -> transcript generation -> transcript storage -> AI analysis across grammar, tense, framing, fillers, vocabulary, clarity, fluency, confidence -> corrected sentence generation -> score computation -> performance aggregation -> dashboard update -> session history saved. Add decision diamonds for upload failure, transcript failure, and AI analysis failure with retry branches. Use clean enterprise styling, rounded rectangles, subtle blue palette, and numbered flow labels.
+
+Daily Practice Session Workflow
+Create a user journey style workflow called 'Daily Practice Session Workflow'. Use top-down flow. Include these nodes: dashboard -> daily prompt shown -> accept prompt or choose free mode -> record video or upload video -> confirm submission -> session saved as pending -> processing complete -> results page -> review transcript -> review corrections -> see score -> receive next-day recommendation. Add branch decisions for prompt mode vs free mode and record vs upload. Design it as a product UX flow with soft blue and gray colors.
+
+Transcript and AI Analysis Workflow
+Create a technical backend workflow diagram titled 'Transcript and AI Analysis Workflow'. Use a horizontal architecture/process flow. Include components: Backend API, Video Storage, Media Processor (audio extraction), STT Provider, Transcript Store, AI Analysis Engine, JSON Parser/Validator, Analysis Database, Scoring Module. Flow: raw video stored -> audio extracted -> transcript generated -> transcript sentences stored -> AI prompt sent -> AI returns structured JSON -> parser validates -> sentence analysis persisted -> score computation. Show error branches for extraction failure, STT timeout, malformed AI JSON. Make it look like a backend processing pipeline diagram for an engineering document.
+
+Scoring and Performance Tracking Workflow
+Create a metrics workflow diagram called 'Scoring and Performance Tracking Workflow'. Use left-to-right flow with grouped boxes. Start from 'Validated session analysis'. Then show rule-based metric calculation -> deterministic scoring engine -> session score storage -> daily summary aggregation -> weekly/monthly comparison engine -> dashboard charts update. Include side notes listing trend visuals: grammar improvement, filler reduction, confidence trend, vocabulary growth, consistency heatmap, speaking time trend. Style it like a product analytics flow.
+
+Weekly Reporting Workflow
+Create a reporting workflow diagram titled 'Weekly Reporting Workflow'. Use a top-down professional flow. Include nodes: scheduler trigger or user request -> fetch completed sessions for week -> aggregate averages and trends -> identify strengths and repeated weaknesses -> generate narrative report -> save weekly report -> display in dashboard -> user reviews recommendations. Add a side branch for 'insufficient data' that still produces a limited report. Keep the design clean and suitable for a business requirements document.
+
+Prompt and Recommendation Workflow
+Create a workflow called 'Prompt and Recommendation Workflow'. Show two connected flows: first, dashboard visit -> prompt engine selects daily prompt -> learner accepts prompt or chooses free mode. Second, after session analysis -> recommendation engine reviews repeated mistakes and score patterns -> next-day practice guidance appears on dashboard. Use a dual-lane but connected visual style.
+
+Admin / Trainer Monitoring Workflow
+Create an admin workflow diagram titled 'Admin / Trainer Monitoring Workflow'. Use swimlanes for Trainer/Admin, Admin Dashboard, Reporting Service, Learner Data Store. Flow: trainer logs in -> views learner list and KPIs -> selects learner/group -> system fetches session history and trend summaries -> trainer reviews strengths and weaknesses -> trainer chooses a follow-up action. Make it look like an institutional monitoring workflow for an edtech or enterprise skilling product.
+
+Exception and Retry Workflow
+Create a reliability-focused workflow titled 'Exception and Retry Workflow'. Use a flowchart with failure branches from upload, media processing, transcript generation, and AI analysis. Each failure should go to 'status logged' and then branch to either automatic retry, user manual retry, or support escalation. Include a final success path returning to normal session completion. Use warning icons and a clean enterprise support-diagram style.
+

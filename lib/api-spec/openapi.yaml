@@ -1,0 +1,527 @@
+openapi: 3.1.0
+info:
+  title: Api
+  version: 0.1.0
+  description: SpeakCoach API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: auth
+    description: Authentication operations
+  - name: sessions
+    description: Practice session operations
+  - name: prompts
+    description: Practice prompt operations
+  - name: users
+    description: User profile operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current user
+      responses:
+        "200":
+          description: Current user info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /users/profile:
+    get:
+      operationId: getUserProfile
+      tags: [users]
+      summary: Get user profile
+      responses:
+        "200":
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+    patch:
+      operationId: updateUserProfile
+      tags: [users]
+      summary: Update user profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateUserProfile"
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+
+  /prompts:
+    get:
+      operationId: getPrompts
+      tags: [prompts]
+      summary: Get practice prompts
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of prompts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Prompt"
+
+  /sessions:
+    get:
+      operationId: getSessions
+      tags: [sessions]
+      summary: Get practice sessions
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+        - name: offset
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of sessions
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionsResponse"
+    post:
+      operationId: createSession
+      tags: [sessions]
+      summary: Create a new practice session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSession"
+      responses:
+        "201":
+          description: Created session
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Session"
+
+  /sessions/{sessionId}:
+    get:
+      operationId: getSession
+      tags: [sessions]
+      summary: Get a session by ID
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Session details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionDetail"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /sessions/{sessionId}/transcript:
+    post:
+      operationId: submitTranscript
+      tags: [sessions]
+      summary: Submit transcript for a session
+      parameters:
+        - name: sessionId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmitTranscript"
+      responses:
+        "200":
+          description: Analysis result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SessionDetail"
+
+  /analytics/overview:
+    get:
+      operationId: getAnalyticsOverview
+      tags: [sessions]
+      summary: Get analytics overview
+      responses:
+        "200":
+          description: Analytics overview
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalyticsOverview"
+
+  /analytics/trends:
+    get:
+      operationId: getAnalyticsTrends
+      tags: [sessions]
+      summary: Get score trends over time
+      parameters:
+        - name: days
+          in: query
+          schema:
+            type: integer
+            default: 30
+      responses:
+        "200":
+          description: Score trends
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ScoreTrend"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        avatarUrl:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - email
+        - createdAt
+
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        avatarUrl:
+          type: string
+          nullable: true
+        goal:
+          type: string
+          nullable: true
+        dailyGoalMinutes:
+          type: integer
+        practiceStreak:
+          type: integer
+        totalSessions:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - email
+        - dailyGoalMinutes
+        - practiceStreak
+        - totalSessions
+        - createdAt
+
+    UpdateUserProfile:
+      type: object
+      properties:
+        name:
+          type: string
+        goal:
+          type: string
+        dailyGoalMinutes:
+          type: integer
+
+    Prompt:
+      type: object
+      properties:
+        id:
+          type: integer
+        category:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        duration:
+          type: integer
+      required:
+        - id
+        - category
+        - title
+        - description
+        - duration
+
+    CreateSession:
+      type: object
+      properties:
+        promptId:
+          type: integer
+          nullable: true
+        type:
+          type: string
+          enum: [guided, free]
+      required:
+        - type
+
+    Session:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        promptId:
+          type: integer
+          nullable: true
+        type:
+          type: string
+        status:
+          type: string
+          enum: [pending, processing, completed, failed]
+        durationSeconds:
+          type: integer
+          nullable: true
+        overallScore:
+          type: number
+          nullable: true
+        grammarScore:
+          type: number
+          nullable: true
+        fluencyScore:
+          type: number
+          nullable: true
+        vocabularyScore:
+          type: number
+          nullable: true
+        clarityScore:
+          type: number
+          nullable: true
+        confidenceScore:
+          type: number
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - userId
+        - type
+        - status
+        - createdAt
+
+    SessionDetail:
+      allOf:
+        - $ref: "#/components/schemas/Session"
+        - type: object
+          properties:
+            transcript:
+              type: string
+              nullable: true
+            promptTitle:
+              type: string
+              nullable: true
+            feedback:
+              type: array
+              items:
+                $ref: "#/components/schemas/FeedbackItem"
+            improvementTips:
+              type: array
+              items:
+                type: string
+
+    FeedbackItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        originalSentence:
+          type: string
+        issue:
+          type: string
+        correctedVersion:
+          type: string
+        naturalVersion:
+          type: string
+        explanation:
+          type: string
+        severity:
+          type: string
+          enum: [low, medium, high]
+      required:
+        - id
+        - originalSentence
+        - issue
+        - correctedVersion
+        - naturalVersion
+        - explanation
+        - severity
+
+    SubmitTranscript:
+      type: object
+      properties:
+        transcript:
+          type: string
+        durationSeconds:
+          type: integer
+      required:
+        - transcript
+        - durationSeconds
+
+    SessionsResponse:
+      type: object
+      properties:
+        sessions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Session"
+        total:
+          type: integer
+      required:
+        - sessions
+        - total
+
+    AnalyticsOverview:
+      type: object
+      properties:
+        totalSessions:
+          type: integer
+        practiceStreak:
+          type: integer
+        averageScore:
+          type: number
+        weeklyImprovement:
+          type: number
+        fillerWordReduction:
+          type: number
+        vocabularyGrowth:
+          type: number
+        recentScores:
+          $ref: "#/components/schemas/ScoreBreakdown"
+      required:
+        - totalSessions
+        - practiceStreak
+        - averageScore
+        - weeklyImprovement
+        - fillerWordReduction
+        - vocabularyGrowth
+        - recentScores
+
+    ScoreBreakdown:
+      type: object
+      properties:
+        grammar:
+          type: number
+        fluency:
+          type: number
+        vocabulary:
+          type: number
+        clarity:
+          type: number
+        confidence:
+          type: number
+      required:
+        - grammar
+        - fluency
+        - vocabulary
+        - clarity
+        - confidence
+
+    ScoreTrend:
+      type: object
+      properties:
+        date:
+          type: string
+        overallScore:
+          type: number
+        grammarScore:
+          type: number
+        fluencyScore:
+          type: number
+        vocabularyScore:
+          type: number
+        clarityScore:
+          type: number
+        confidenceScore:
+          type: number
+      required:
+        - date
+        - overallScore
+        - grammarScore
+        - fluencyScore
+        - vocabularyScore
+        - clarityScore
+        - confidenceScore

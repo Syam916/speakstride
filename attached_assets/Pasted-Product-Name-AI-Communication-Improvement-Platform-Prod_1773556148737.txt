@@ -1,0 +1,435 @@
+Product Name
+
+AI Communication Improvement Platform
+
+Product Overview
+
+This platform helps users improve their spoken communication skills through daily video-based practice sessions.
+
+Users record short speaking sessions, the system generates a transcript, analyzes communication patterns using AI, identifies grammar issues and communication problems, and provides corrected versions of sentences along with coaching explanations.
+
+The system also tracks communication performance over time and provides progress dashboards, insights, and improvement recommendations.
+
+The goal is to help users build a daily habit of speaking practice and measurable communication improvement.
+
+Core Concept
+
+The platform functions like a personal AI communication coach.
+
+Users interact with the platform through a simple daily workflow:
+
+Start daily practice
+
+Record a speaking video
+
+System generates transcript
+
+AI analyzes the communication
+
+User receives corrections and insights
+
+Scores and improvement metrics are generated
+
+Progress is tracked over time
+
+Target Users
+
+Design the interface primarily for:
+
+Students improving spoken English
+
+Job seekers preparing for interviews
+
+Professionals improving communication skills
+
+Corporate employees practicing presentations
+
+Product Capabilities
+
+The system must support the following capabilities:
+
+Communication Practice
+
+Users can:
+
+record speaking videos directly in the browser
+
+upload recorded videos
+
+practice using guided prompts
+
+practice free speaking
+
+Transcript Generation
+
+The system automatically:
+
+extracts speech from video
+
+generates text transcripts
+
+displays transcript to the user
+
+AI Communication Analysis
+
+The system analyzes transcripts for:
+
+grammar mistakes
+
+tense issues
+
+sentence framing problems
+
+unnatural phrasing
+
+repeated words
+
+filler words
+
+vocabulary variety
+
+clarity of expression
+
+fluency of communication
+
+confidence indicators
+
+Sentence-Level Feedback
+
+For each problematic sentence the system shows:
+
+original sentence
+
+issue detected
+
+corrected version
+
+improved natural version
+
+explanation of correction
+
+Performance Scoring
+
+Each speaking session receives scores:
+
+Grammar Score
+
+Fluency Score
+
+Vocabulary Score
+
+Clarity Score
+
+Confidence Score
+
+Overall Communication Score
+
+Performance Tracking
+
+The system tracks communication performance across time:
+
+daily improvement
+
+weekly improvement
+
+filler word reduction
+
+vocabulary growth
+
+confidence improvement
+
+communication clarity trends
+
+Dashboards
+
+Users can view dashboards showing:
+
+score trends
+
+communication improvement
+
+repeated mistake categories
+
+vocabulary improvement
+
+speaking practice consistency
+
+Screens to Design
+
+Design a complete modern web application UI including these screens:
+
+Landing Page
+
+modern hero section
+
+product explanation
+
+feature highlights
+
+call to action
+
+login / signup
+
+Login / Signup
+
+minimal authentication UI
+
+secure feel
+
+clean form design
+
+User Dashboard
+
+today's practice card
+
+quick performance summary
+
+progress indicators
+
+practice streak
+
+AI recommendations
+
+Start Practice Screen
+
+choose prompt
+
+free speaking option
+
+practice instructions
+
+Prompt Selection
+
+category-based prompts
+
+interview prompts
+
+storytelling prompts
+
+professional communication prompts
+
+Video Recording Screen
+
+webcam preview
+
+recording timer
+
+recording controls
+
+prompt reminder
+
+Processing Screen
+
+show step progress:
+
+uploading video
+
+extracting audio
+
+generating transcript
+
+AI analysis
+
+generating scores
+
+Transcript Viewer
+
+transcript display
+
+highlight problem sentences
+
+AI Feedback Screen
+
+show sentence corrections like:
+
+Original Sentence
+Issue
+Correct Version
+Natural Version
+Teacher Explanation
+
+Session Score Screen
+
+visualize performance:
+
+radar chart
+
+score cards
+
+improvement tips
+
+Session History
+
+table of previous sessions:
+
+date
+
+duration
+
+score
+
+quick view
+
+Performance Dashboard
+
+charts:
+
+communication improvement trend
+
+filler word reduction
+
+vocabulary growth
+
+confidence trend
+
+Weekly Report Screen
+
+AI-generated communication summary.
+
+User Profile
+
+personal goals
+
+preferences
+
+practice history
+
+UX Principles
+
+Design the experience like a coaching platform, not a strict grading tool.
+
+The interface should feel:
+
+encouraging
+
+supportive
+
+motivating
+
+clean and minimal
+
+Users should feel comfortable practicing daily.
+
+Visual Design Requirements
+
+Create a modern SaaS-style interface.
+
+Use design inspiration similar to:
+
+Notion
+
+Linear
+
+Duolingo
+
+Grammarly
+
+modern AI SaaS dashboards
+
+Design should include:
+
+smooth gradients
+
+modern typography
+
+soft shadows
+
+glassmorphism elements
+
+minimal UI noise
+
+elegant charts
+
+UI Style
+
+Prefer a dark + light theme compatible system.
+
+Use:
+
+modern rounded components
+
+AI-style interface
+
+soft accent colors
+
+intuitive micro-interactions
+
+Layout Requirements
+
+Use a layout structure like:
+
+Sidebar Navigation
+
+Dashboard
+
+Start Practice
+
+Sessions
+
+Reports
+
+Profile
+
+Main content area for screens.
+
+Charts and Visualizations
+
+Include:
+
+radar charts
+
+line charts
+
+bar charts
+
+progress indicators
+
+improvement indicators
+
+UI Technology
+
+Generate frontend using:
+
+React
+
+Tailwind CSS
+
+modern component architecture
+
+responsive design
+
+reusable components
+
+Design Output
+
+Generate:
+
+full page layouts
+
+reusable UI components
+
+responsive design
+
+modern dashboards
+
+beautiful chart components
+
+elegant feedback cards
+
+The final design should feel like a high-end AI productivity platform used by professionals.
+
+Extra UI Details
+
+Include:
+
+subtle animations
+
+loading states
+
+AI processing indicators
+
+smart empty states
+
+tooltips for explanations
+
+improvement indicators

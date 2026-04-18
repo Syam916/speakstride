@@ -1,0 +1,17 @@
+packages:
+  "framer-motion": "For page transitions and processing screen animations"
+  "recharts": "For radar charts and analytics line charts"
+  "date-fns": "For formatting session dates"
+  "clsx": "Utility for tailwind"
+  "tailwind-merge": "Utility for tailwind"
+images:
+  - path: "artifacts/speakcoach/public/images/hero-abstract.png"
+    description: "Abstract 3D glassmorphism floating shapes in dark space, neon purple and teal lighting, professional AI technology vibe, soft glows"
+    aspect_ratio: "16:9"
+  - path: "artifacts/speakcoach/public/images/avatar-demo.png"
+    description: "Professional friendly 3D illustrated avatar character, confident smile, dark background, subtle purple rim light"
+    aspect_ratio: "1:1"
+notes:
+  - Using mocked auth flow via localStorage since real auth is not strictly required for the UI demo.
+  - Relying on @workspace/api-client-react for all API interactions.
+  - Assuming TanStack Query is provided by the root App.tsx wrapper.
